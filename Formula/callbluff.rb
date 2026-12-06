@@ -1,26 +1,26 @@
 class Callbluff < Formula
   desc "Deterministic anti-cheat in Rust for AI coding agents"
-  homepage "https://github.com/jmeyerowitz/callbluff"
-  version "0.1.5"
+  homepage "https://callbluff.dev"
+  version "0.1.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.5/callbluff-aarch64-apple-darwin.tar.gz"
-      sha256 "bee4f4b679f14d9238b53a95a4374e48218bc4381fc5848755454b7f7211b419"
+      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.6/callbluff-aarch64-apple-darwin.tar.gz"
+      sha256 "fa4c86664a468195678a3430184ee591383cbb244002adeb14bf3f7ac438eadb"
     else
-      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.5/callbluff-x86_64-apple-darwin.tar.gz"
-      sha256 "11e5b30777e976686b4e0e116766927c2e90376dd7dc44eb98d332e2027e8bfa"
+      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.6/callbluff-x86_64-apple-darwin.tar.gz"
+      sha256 "f2058126d4bc6db5bec1a5e225df58f654bdd4be1a9d4bcdf9b30a39510aeb64"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.5/callbluff-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b11548957e26948a82ec3caa79e9d0850c077055cb93a99839ae9f009b272ae5"
+      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.6/callbluff-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "8d4f2f78498c0ac7f183e414b5288447abe5023aaa734d0d358131fa3a6a5164"
     else
-      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.5/callbluff-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1662fae25d22909624f3a8f30f7b2326e81ead74a5a65c394687fa60fdc57c06"
+      url "https://github.com/jmeyerowitz/callbluff/releases/download/v0.1.6/callbluff-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4be225eb74d86a63b083481a9fe0903832cf3cbdf9b75b666dda54f727139c49"
     end
   end
 
@@ -30,8 +30,10 @@ class Callbluff < Formula
 
   def caveats
     <<~EOS
-      Run `callbluff setup` once to automatically connect callbluff to
-      Antigravity, Claude Code, Cursor, OpenAI Codex, and Gemini CLI.
+      Run `callbluff setup` (or `callbluff setup --dry-run` to preview first)
+      to connect callbluff to Antigravity, Claude Code, Cursor, OpenAI Codex,
+      and Gemini CLI. Pass `--claude`, `--cursor`, `--antigravity`, `--codex`,
+      or `--gemini` to configure a single tool.
     EOS
   end
 
