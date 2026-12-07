@@ -7,20 +7,20 @@ class Samekit < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.0/samekit-aarch64-apple-darwin.tar.gz"
-      sha256 "55d21d1c0873183746a486336e104954d5436dc3b0d2c283dfb00fcc39f732f5"
+      sha256 "37c615936889d4cc112ddd173f28e0a9aa8c2e4008cebcda8bc2fd715a6098c3"
     else
       url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.0/samekit-x86_64-apple-darwin.tar.gz"
-      sha256 "bd96d0635af8494486e1f265bfbac2fdd73303643295820c2ace63937469a15f"
+      sha256 "e4504c22a2d338efcef5ff6c9a1887d6b46e122e88ca2a58a5a7ec48a617821c"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.0/samekit-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e710d4c18e5877e1ce15c62e9da037268ecf4c0a077706a1973b97149b741e69"
+      sha256 "2116c503942b9659b4a76342896be67b9cbb135c77aae2ebdca9992a74bd53e3"
     else
       url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.0/samekit-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "25fa6fa97a9849ac7e8b9703d8a21de030f5a870c967e402185d739f6fe3aeb2"
+      sha256 "b564a2681a57f31d4cd887c87f13495aa9b9a4ea04f93d069eee7b601c542743"
     end
   end
 
