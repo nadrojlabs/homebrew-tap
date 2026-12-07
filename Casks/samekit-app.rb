@@ -1,9 +1,9 @@
 cask "samekit-app" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "7b5d7c19096d0cc1770f7c40266e94805d3098c52a56297d47f7dfc5c29d02f6",
-         intel: "a3347cc2bd94cf781cea4dcd50d4b20198e7540693089cc77af86956691c0e16"
+  version "0.1.1"
+  sha256 arm:   "b227e9191fa5eeed36c97a4ac231e4ad96b5e52a1ce983978a778d137b477dd1",
+         intel: "07635d8c01c28a6b64db8deebdc33e07e3a7afb7259b2509688c5a4ae665110a"
 
   url "https://github.com/nadrojlabs/samekit/releases/download/v#{version}/SameKit-macos-#{arch}.app.zip"
   name "SameKit"
