@@ -1,9 +1,9 @@
 cask "samekit" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.2.2"
-  sha256 arm:   "7912aed9882b63693a3fc0a773f55004bbb5e286e00f12d72dae82139e894018",
-         intel: "d89f0c5154378e4162c055f59c4516749b9b13305ab4b3fa47024427847b641b"
+  version "0.2.3"
+  sha256 arm:   "e59ce73efc573c73300c42afa2a141056dfb859ed2aba2990f5a38acae661359",
+         intel: "e16f51081b15de6d624f77cd000f6634697b4c343f5ef9f09b8e2ab10bc3436c"
 
   url "https://github.com/nadrojlabs/samekit/releases/download/v#{version}/SameKit-macos-#{arch}.app.zip"
   name "SameKit"
@@ -32,7 +32,19 @@ cask "samekit" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/SameKit.app"], must_succeed: false
     terminate_process "SameKit"
     terminate_process "SameKit.app/Contents/Resources/samekit watch", match: :full
-    run "/usr/bin/open", args: ["{{appdir}}/SameKit.app"], must_succeed: false
+    # Reopen the new app. Right after the swap macOS can briefly report it as missing its
+    # executable, so re-register it and retry for a few seconds.
+    run "/bin/sh", args: ["-c", <<~SH, "sh", "{{appdir}}/SameKit.app"], must_succeed: false
+      ls=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+      sleep 1
+      [ -x "$ls" ] && "$ls" -f "$1" >/dev/null 2>&1
+      for i in 1 2 3 4 5 6 7 8 9 10; do
+        /usr/bin/pgrep -x SameKit >/dev/null 2>&1 && exit 0
+        /usr/bin/open "$1" && exit 0
+        sleep 1
+      done
+      exit 0
+    SH
   end
 
   caveats <<~EOS
