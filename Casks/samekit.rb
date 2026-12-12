@@ -15,36 +15,24 @@ cask "samekit" do
   app "SameKit.app"
   binary "#{appdir}/SameKit.app/Contents/Resources/samekit"
 
-  # The app's background `samekit watch` can outlive the app (fixed in the app later), so stop it
+  # The app's background `samekit watch` can outlive the app (to be fixed in the app), so stop it
   # before replacing the app, after installing, and on uninstall. Otherwise an upgrade leaves the
   # old version's watcher running next to the new one.
-  preflight do
-    system_command "/usr/bin/pkill",
-                   args: ["-f", "SameKit.app/Contents/Resources/samekit watch"],
-                   must_succeed: false
+  preflight_steps do
+    terminate_process "SameKit.app/Contents/Resources/samekit watch", match: :full
   end
 
   uninstall quit: "dev.samekit.app"
 
-  uninstall_postflight do
-    system_command "/usr/bin/pkill",
-                   args: ["-f", "SameKit.app/Contents/Resources/samekit watch"],
-                   must_succeed: false
+  uninstall_postflight_steps do
+    terminate_process "SameKit.app/Contents/Resources/samekit watch", match: :full
   end
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/SameKit.app"],
-                   must_succeed: false
-    system_command "/usr/bin/pkill",
-                   args: ["-x", "SameKit"],
-                   must_succeed: false
-    system_command "/usr/bin/pkill",
-                   args: ["-f", "SameKit.app/Contents/Resources/samekit watch"],
-                   must_succeed: false
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/SameKit.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/SameKit.app"], must_succeed: false
+    terminate_process "SameKit"
+    terminate_process "SameKit.app/Contents/Resources/samekit watch", match: :full
+    run "/usr/bin/open", args: ["{{appdir}}/SameKit.app"], must_succeed: false
   end
 
   caveats <<~EOS
