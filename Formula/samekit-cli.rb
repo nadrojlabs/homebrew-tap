@@ -1,26 +1,26 @@
 class SamekitCli < Formula
   desc "CLI-only SameKit sync engine for Linux and headless macOS environments"
   homepage "https://samekit.dev"
-  version "0.1.4"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.4/samekit-aarch64-apple-darwin.tar.gz"
-      sha256 "7a1627fcdfd13a7214726579a5816d20f78aae22b8767846134d4bce180715cb"
+      url "https://github.com/nadrojlabs/samekit/releases/download/v0.2.0/samekit-aarch64-apple-darwin.tar.gz"
+      sha256 "7ff72be274198498fa53040c0ae1faf0ec139da14114cb70cb4d29290a9e38e3"
     else
-      url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.4/samekit-x86_64-apple-darwin.tar.gz"
-      sha256 "1527984cb84572f78fd20bb652b4114526688e1278a3cf85987de85d8cdea3c3"
+      url "https://github.com/nadrojlabs/samekit/releases/download/v0.2.0/samekit-x86_64-apple-darwin.tar.gz"
+      sha256 "81db000938fa42770c1c378d8483b8f3cedd261153e063b2b88c3381e659ac9a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.4/samekit-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b810d863302c56e0e48ada420342b53568b9312e98ec25a1cff3df784a80d3e2"
+      url "https://github.com/nadrojlabs/samekit/releases/download/v0.2.0/samekit-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "79aed2cb7d09d2dd27d5e7d018cc3d2d96f97bf91e13dc64b9cd38fd61f70bbf"
     else
-      url "https://github.com/nadrojlabs/samekit/releases/download/v0.1.4/samekit-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "68aad388aef5e4eb2c1fb27e193b747c2fb6b5894af907864402698ea567fedb"
+      url "https://github.com/nadrojlabs/samekit/releases/download/v0.2.0/samekit-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "1b758d3f71ae1a9e5f548f3dec7fa67ae80efe310d8d788d5a3b27f3a7ac0fde"
     end
   end
 
